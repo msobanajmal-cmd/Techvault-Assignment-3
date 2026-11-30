@@ -3,7 +3,7 @@
 TechVault is a CRUD web application built with Node.js, Express, MongoDB Atlas (Mongoose), and EJS that works as an online directory for PC hardware and IT parts.
 
 ## Live Site & Repository
-- **Live App URL:** 
+- **Live App URL:** https://techvault-assignment-3.onrender.com
 - **GitHub Repository:** https://github.com/msobanajmal-cmd/Techvault-Assignment-3
 ## Features
 - Splash home page and shared header/footer across views
