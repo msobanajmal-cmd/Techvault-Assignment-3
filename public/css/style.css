@@ -1,0 +1,28 @@
+/* Custom CSS overrides and styling for TechVault */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8f9fa;
+}
+
+main {
+    flex: 1;
+}
+
+.table th {
+    background-color: #212529;
+    color: #ffffff;
+}
+
+.badge-in-stock {
+    background-color: #198754;
+}
+
+.badge-in-use {
+    background-color: #0d6efd;
+}
+
+.badge-backordered {
+    background-color: #dc3545;
+}
