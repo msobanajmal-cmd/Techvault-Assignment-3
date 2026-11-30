@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+
+<div class="container py-5">
+  <!-- Hero Banner (Navy base, Red badge, Green & Red buttons) -->
+  <div class="p-5 mb-4 text-white rounded-4 border-start border-success border-5 shadow-sm" style="background-color: #0d1b2a;">
+    <div class="row align-items-center g-4">
+      <div class="col-md-8">
+        <span class="badge bg-danger mb-3 px-3 py-2">IT Infrastructure System</span>
+        <h1 class="display-5 fw-bold mb-3">Welcome to TechVault</h1>
+        <p class="lead text-white-50 mb-0">
+          A centralized online directory cataloging PC hardware assets, specifications, stock statuses, and valuation.
+        </p>
+      </div>
+      <div class="col-md-4 d-grid gap-2">
+        <a href="/items" class="btn btn-success btn-lg shadow-sm">
+          <i class="bi bi-folder2-open me-2"></i>Browse Directory
+        </a>
+        <a href="/items/new" class="btn btn-danger btn-lg shadow-sm">
+          <i class="bi bi-plus-square me-2"></i>Register New Hardware
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature Cards (Navy, Green, Red accents) -->
+  <div class="row g-4 text-center">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 border-top border-4 shadow-sm" style="border-color: #0d1b2a !important;">
+        <div class="card-body p-4">
+          <i class="bi bi-hdd-network fs-2 mb-2 d-block" style="color: #0d1b2a;"></i>
+          <h5 class="fw-bold">Live Asset Catalog</h5>
+          <p class="text-muted small mb-0">View all indexed hardware parts synced directly with MongoDB Atlas.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 border-top border-success border-4 shadow-sm">
+        <div class="card-body p-4">
+          <i class="bi bi-pencil-square fs-2 text-success mb-2 d-block"></i>
+          <h5 class="fw-bold">Full CRUD Management</h5>
+          <p class="text-muted small mb-0">Add components, update hardware specs, and manage current inventory states.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 border-top border-danger border-4 shadow-sm">
+        <div class="card-body p-4">
+          <i class="bi bi-shield-check fs-2 text-danger mb-2 d-block"></i>
+          <h5 class="fw-bold">Protected Operations</h5>
+          <p class="text-muted small mb-0">Includes built-in validation, schema enforcement, and safe delete confirmations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
