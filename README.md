@@ -4,7 +4,7 @@ TechVault is a CRUD web application built with Node.js, Express, MongoDB Atlas (
 
 ## Live Site & Repository
 - **Live App URL:** 
-- **GitHub Repository:** 
+- **GitHub Repository:** https://github.com/msobanajmal-cmd/Techvault-Assignment-3
 ## Features
 - Splash home page and shared header/footer across views
 - Public directory page listing all documents from the `items` collection in MongoDB Atlas
