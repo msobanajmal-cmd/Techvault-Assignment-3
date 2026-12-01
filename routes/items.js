@@ -2,6 +2,14 @@ const express = require('express');
 const router = express.Router();
 const Item = require('../models/Item');
 
+// Middleware: Only allow logged-in users to perform Create, Update, or Delete
+function requireAuth(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+    res.redirect('/auth/login');
+}
+
 // 1. READ: Display all items in the directory (Public listing page)
 router.get('/', async (req, res) => {
     try {
@@ -16,15 +24,15 @@ router.get('/', async (req, res) => {
     }
 });
 
-// 2. CREATE: Render form to add a new item
-router.get('/new', (req, res) => {
+// 2. CREATE: Render form to add a new item (Protected)
+router.get('/new', requireAuth, (req, res) => {
     res.render('items/add', {
         title: 'Register New Asset'
     });
 });
 
-// 3. CREATE: Handle form POST submission
-router.post('/', async (req, res) => {
+// 3. CREATE: Handle form POST submission (Protected)
+router.post('/', requireAuth, async (req, res) => {
     try {
         const { name, category, manufacturer, price, status, description } = req.body;
         await Item.create({
@@ -45,8 +53,8 @@ router.post('/', async (req, res) => {
     }
 });
 
-// 4. UPDATE: Render edit form with pre-populated values
-router.get('/edit/:id', async (req, res) => {
+// 4. UPDATE: Render edit form with pre-populated values (Protected)
+router.get('/edit/:id', requireAuth, async (req, res) => {
     try {
         const item = await Item.findById(req.params.id);
         if (!item) {
@@ -62,8 +70,8 @@ router.get('/edit/:id', async (req, res) => {
     }
 });
 
-// 5. UPDATE: Process edit form submission
-router.put('/:id', async (req, res) => {
+// 5. UPDATE: Process edit form submission (Protected)
+router.put('/:id', requireAuth, async (req, res) => {
     try {
         const { name, category, manufacturer, price, status, description } = req.body;
         await Item.findByIdAndUpdate(req.params.id, {
@@ -82,8 +90,8 @@ router.put('/:id', async (req, res) => {
     }
 });
 
-// 6. DELETE: Remove document from MongoDB collection
-router.delete('/:id', async (req, res) => {
+// 6. DELETE: Remove document from MongoDB collection (Protected)
+router.delete('/:id', requireAuth, async (req, res) => {
     try {
         await Item.findByIdAndDelete(req.params.id);
         res.redirect('/items');

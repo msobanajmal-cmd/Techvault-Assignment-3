@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center my-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-md-5 text-center">
+                <i class="bi bi-cpu-fill text-primary fs-1 mb-2 d-block"></i>
+                <h2 class="fw-bold mb-2">Sign In to TechVault</h2>
+                <p class="text-muted mb-4">Sign in with Google or GitHub to add, edit, or delete hardware assets.</p>
+
+                <div class="d-grid gap-3">
+                    <form action="/auth/google" method="GET" class="d-grid">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="bi bi-google me-2"></i>Continue with Google
+                        </button>
+                    </form>
+
+                    <form action="/auth/github" method="GET" class="d-grid">
+                        <button type="submit" class="btn btn-dark btn-lg">
+                            <i class="bi bi-github me-2"></i>Continue with GitHub
+                        </button>
+                    </form>
+                </div>
+
+                <hr class="my-4">
+                <a href="/items" class="text-decoration-none text-muted small">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Directory (View Only)
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
